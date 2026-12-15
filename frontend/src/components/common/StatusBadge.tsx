@@ -3,9 +3,9 @@ import { EmailStatus } from '../../types';
 
 const STATUS_STYLES: Record<EmailStatus, { bg: string; text: string; dot: string; label: string }> = {
   SCHEDULED: {
-    bg: 'bg-[#FFF1E0] border-amber-200/80',
-    text: 'text-[#D97706]',
-    dot: 'bg-[#D97706]',
+    bg: 'bg-indigo-50 border-indigo-200',
+    text: 'text-indigo-700',
+    dot: 'bg-indigo-500',
     label: 'Scheduled',
   },
   PROCESSING: {
@@ -15,9 +15,9 @@ const STATUS_STYLES: Record<EmailStatus, { bg: string; text: string; dot: string
     label: 'Processing',
   },
   SENT: {
-    bg: 'bg-[#F3F4F6] border-slate-200',
-    text: 'text-slate-700',
-    dot: 'bg-brand-600',
+    bg: 'bg-emerald-50 border-emerald-200',
+    text: 'text-emerald-700',
+    dot: 'bg-emerald-500',
     label: 'Sent',
   },
   FAILED: {
@@ -33,10 +33,10 @@ const STATUS_STYLES: Record<EmailStatus, { bg: string; text: string; dot: string
     label: 'Retrying',
   },
   DELIVERY_UNKNOWN: {
-    bg: 'bg-purple-50 border-purple-200',
-    text: 'text-purple-700',
-    dot: 'bg-purple-500',
-    label: 'Delivery Unknown',
+    bg: 'bg-violet-50 border-violet-200',
+    text: 'text-violet-700',
+    dot: 'bg-violet-500',
+    label: 'Unknown',
   },
 };
 
@@ -44,7 +44,7 @@ export const StatusBadge: React.FC<{ status: EmailStatus }> = ({ status }) => {
   const style = STATUS_STYLES[status] || STATUS_STYLES.SCHEDULED;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${style.bg} ${style.text}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase border ${style.bg} ${style.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
       {style.label}

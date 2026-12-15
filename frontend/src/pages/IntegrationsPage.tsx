@@ -1,6 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Link2, RefreshCw, Unlink, Hash, Sparkles, KeyRound } from 'lucide-react';
+import {
+  CheckCircle2,
+  Link2,
+  RefreshCw,
+  Unlink,
+  Hash,
+  Sparkles,
+  KeyRound,
+  ShieldCheck,
+} from 'lucide-react';
 import toast from 'react-hot-toast';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
@@ -58,7 +67,7 @@ export const IntegrationsPage: React.FC = () => {
     setBusy(true);
     try {
       await slackApi.connectDemo();
-      toast.success('Connected to ReachInbox Demo Slack Workspace!');
+      toast.success('Connected to PulseMail Demo Slack Workspace!');
       await loadSlack();
     } catch (err: unknown) {
       const msg =
@@ -118,82 +127,89 @@ export const IntegrationsPage: React.FC = () => {
 
   return (
     <DashboardLayout onRefresh={loadSlack}>
-      <div className="space-y-6 max-w-4xl">
+      <div className="space-y-6 max-w-5xl mx-auto">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Integrations</h1>
+          <h1 className="font-display text-2xl font-bold text-slate-900">Integrations</h1>
           <p className="text-sm text-slate-500">
-            Manage connected OAuth accounts and real-time rate-limit alerts
+            Manage workspace authentication and real-time Slack rate-limit alerts
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Account Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-5">
             <div className="flex items-start justify-between">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">Account</h2>
-                <p className="text-xs text-slate-500">Authenticated workspace session</p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-obsidian-900 text-emerald-400 flex items-center justify-center">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="font-display text-base font-bold text-slate-900">
+                    Workspace Account
+                  </h2>
+                  <p className="text-xs text-slate-500">Authenticated HTTP-only JWT session</p>
+                </div>
               </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Connected
+                Active
               </span>
             </div>
 
-            <div className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="flex items-center gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
               {user?.avatarUrl ? (
                 <img
                   src={user.avatarUrl}
                   alt={user.name}
-                  className="w-10 h-10 rounded-full object-cover"
+                  className="w-11 h-11 rounded-xl object-cover"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold">
+                <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center font-display font-bold text-base">
                   {user?.name?.charAt(0).toUpperCase()}
                 </div>
               )}
               <div className="min-w-0">
-                <p className="text-sm font-medium text-slate-900 truncate">{user?.name}</p>
-                <p className="text-xs text-slate-500 truncate">{user?.email}</p>
+                <p className="text-sm font-bold text-slate-900 truncate">{user?.name}</p>
+                <p className="text-xs font-mono text-slate-500 truncate">{user?.email}</p>
               </div>
             </div>
           </div>
 
           {/* Slack Integration Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">Slack Alerts</h2>
+                <h2 className="font-display text-base font-bold text-slate-900">Slack Alerts</h2>
                 <p className="text-xs text-slate-500">
-                  Receive instant notifications when a sender hits its hourly limit
+                  Instant notifications when a sender reaches its hourly quota
                 </p>
               </div>
               {loading ? (
-                <span className="text-xs text-slate-400">Checking...</span>
+                <span className="text-xs font-mono text-slate-400">Checking...</span>
               ) : slackStatus?.connected ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Connected
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-slate-100 text-slate-600">
                   Disconnected
                 </span>
               )}
             </div>
 
             {slackStatus?.connected && slackStatus.connection ? (
-              <div className="space-y-3">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+              <div className="space-y-3.5">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Workspace:</span>
+                    <span className="text-slate-500">Workspace</span>
                     <span className="font-semibold text-slate-900">
                       {slackStatus.connection.teamName}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Channel:</span>
-                    <span className="font-medium text-slate-800">
+                    <span className="text-slate-500">Alert Channel</span>
+                    <span className="font-mono font-semibold text-emerald-700">
                       {slackStatus.connection.channelName
                         ? `#${slackStatus.connection.channelName}`
                         : 'Not selected'}
@@ -203,7 +219,7 @@ export const IntegrationsPage: React.FC = () => {
 
                 {slackStatus.channels.length > 0 && (
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       <span className="inline-flex items-center gap-1">
                         <Hash className="w-3.5 h-3.5" /> Notification Channel
                       </span>
@@ -211,7 +227,7 @@ export const IntegrationsPage: React.FC = () => {
                     <select
                       value={slackStatus.connection.channelId || ''}
                       onChange={handleChannelChange}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-mono bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500"
                     >
                       <option value="" disabled>
                         Select a channel...
@@ -231,7 +247,7 @@ export const IntegrationsPage: React.FC = () => {
                       type="button"
                       onClick={handleConnectSlack}
                       disabled={busy}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       Reconnect
@@ -241,7 +257,7 @@ export const IntegrationsPage: React.FC = () => {
                     type="button"
                     onClick={handleDisconnectSlack}
                     disabled={busy}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-medium text-rose-700"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700"
                   >
                     <Unlink className="w-3.5 h-3.5" />
                     Disconnect
@@ -255,9 +271,9 @@ export const IntegrationsPage: React.FC = () => {
                     type="button"
                     onClick={handleConnectSlack}
                     disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-white text-sm font-semibold transition disabled:opacity-60"
                   >
-                    <Link2 className="w-4 h-4" />
+                    <Link2 className="w-4 h-4 text-emerald-400" />
                     Connect Slack Workspace
                   </button>
                 ) : (
@@ -266,9 +282,9 @@ export const IntegrationsPage: React.FC = () => {
                       type="button"
                       onClick={handleConnectDemoSlack}
                       disabled={busy}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition disabled:opacity-60"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-white text-sm font-semibold transition disabled:opacity-60"
                     >
-                      <Sparkles className="w-4 h-4 text-amber-300" />
+                      <Sparkles className="w-4 h-4 text-emerald-400" />
                       Connect Demo Slack Workspace
                     </button>
                   )
@@ -279,7 +295,7 @@ export const IntegrationsPage: React.FC = () => {
                     type="button"
                     onClick={() => setShowTokenForm(true)}
                     disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
                   >
                     <KeyRound className="w-3.5 h-3.5" />
                     Connect with Slack Bot Token (xoxb-...)
@@ -292,7 +308,7 @@ export const IntegrationsPage: React.FC = () => {
                       value={botToken}
                       onChange={(e) => setBotToken(e.target.value)}
                       placeholder="xoxb-..."
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500"
                     />
                     <div className="flex gap-2">
                       <button
@@ -301,14 +317,14 @@ export const IntegrationsPage: React.FC = () => {
                           setShowTokenForm(false);
                           setBotToken('');
                         }}
-                        className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 hover:bg-slate-50"
+                        className="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={busy}
-                        className="flex-1 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium disabled:opacity-50"
+                        className="flex-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold disabled:opacity-50"
                       >
                         Verify &amp; Connect
                       </button>

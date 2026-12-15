@@ -22,6 +22,24 @@ interface ComposeEmailModalProps {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const CAMPAIGN_TEMPLATES = [
+  {
+    label: 'B2B Outreach',
+    subject: 'Quick question about scaling your outbound workflow',
+    body: `Hi there,\n\nI noticed your team has been growing quickly and wanted to share how PulseMail automates scheduled outreach with built-in rate limiting and delivery tracking.\n\nWould you be open to a quick 10-minute chat this week?\n\nBest regards,\nPulseMail Team`,
+  },
+  {
+    label: 'Product Launch',
+    subject: "You're invited: Early access to PulseMail Studio",
+    body: `Hello,\n\nWe just launched PulseMail Outbox Studio with real-time BullMQ telemetry, automated retries, and Slack rate-limit alerts.\n\nReply to this email if you'd like early access enabled for your workspace.\n\nCheers,\nPulseMail Team`,
+  },
+  {
+    label: 'Check-In',
+    subject: 'Checking in on your setup — any questions?',
+    body: `Hi there,\n\nHope your week is going well! Wanted to check in and see how your team is getting along with your email scheduling setup.\n\nLet us know if you'd like a quick walkthrough.\n\nBest,\nPulseMail Support`,
+  },
+];
+
 function formatDuration(totalMs: number): string {
   if (totalMs <= 0) return 'Instant';
   const totalSeconds = Math.ceil(totalMs / 1000);
@@ -233,14 +251,16 @@ export const ComposeEmailModal: React.FC<ComposeEmailModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian-950/70 backdrop-blur-sm p-4">
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <div className="flex items-center justify-between px-6 py-4 bg-obsidian-900 text-white border-b border-slate-800">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Compose New Email Campaign</h2>
-            <p className="text-xs text-slate-500">
-              Schedule emails via BullMQ delayed jobs with sender-level rate limiting
+            <h2 className="font-display text-lg font-bold tracking-tight">
+              Compose Email Campaign
+            </h2>
+            <p className="text-xs text-slate-400">
+              Schedule delayed BullMQ jobs with per-sender Redis rate limiting
             </p>
           </div>
           <button
@@ -248,7 +268,7 @@ export const ComposeEmailModal: React.FC<ComposeEmailModalProps> = ({
             onClick={onClose}
             aria-label="Close"
             title="Close"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-obsidian-800 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -377,6 +397,26 @@ export const ComposeEmailModal: React.FC<ComposeEmailModalProps> = ({
                 )}
               </div>
             )}
+          </div>
+
+          {/* Quick Templates */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              Templates:
+            </span>
+            {CAMPAIGN_TEMPLATES.map((tpl) => (
+              <button
+                key={tpl.label}
+                type="button"
+                onClick={() => {
+                  setSubject(tpl.subject);
+                  setBody(tpl.body);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition"
+              >
+                {tpl.label}
+              </button>
+            ))}
           </div>
 
           {/* Subject */}
