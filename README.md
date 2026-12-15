@@ -1,3 +1,4 @@
+
 # ReachInbox — Full-Stack Email Job Scheduler
 
 A production-oriented, full-stack email scheduling platform built with **React, TypeScript, Express.js, Prisma, PostgreSQL, Redis, BullMQ, Nodemailer (Ethereal SMTP), Google OAuth 2.0, Slack OAuth 2.0, Elasticsearch, and Bull Board**.
@@ -261,3 +262,5 @@ The Vitest + Supertest suite (`backend/tests/scheduler.test.ts`) verifies:
 - Rate-limit rescheduling & Slack notification deduplication
 - Safe handling when Slack is disconnected
 - User-scoped Elasticsearch search
+
+# Outbox_Assignment
